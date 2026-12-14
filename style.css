@@ -1,0 +1,522 @@
+/* =========================================
+   PAPERBLOOM — style.css
+   Pastel, dreamy, scrapbook-inspired
+   ========================================= */
+
+/* ---------- 1. COLOURS & BASICS ---------- */
+/* Variables let you change a colour once and it updates everywhere */
+:root {
+  --blush: #F8D7DE;
+  --blush-deep: #F2B5C4;
+  --butter: #FFF1B8;
+  --butter-deep: #FBE08A;
+  --sage: #B9CDB4;
+  --sage-light: #DDE8D9;
+  --sage-deep: #6F8F6B;
+  --cream: #FFF8EC;
+  --ink: #5A4650;          /* soft plum-brown for text */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background-color: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", serif;
+  line-height: 1.2;
+}
+
+/* Handwritten little notes */
+.handwritten {
+  font-family: "Caveat", cursive;
+  font-size: 1.6rem;
+  color: var(--sage-deep);
+}
+
+/* ---------- 2. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  background-color: var(--blush-deep);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 14px 32px;
+  border: 2px solid var(--ink);
+  border-radius: 50px;
+  box-shadow: 4px 4px 0 var(--ink);   /* sticker-like shadow */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-small {
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn-outline {
+  background-color: transparent;
+}
+
+/* ---------- 3. ANNOUNCEMENT BAR ---------- */
+.announcement {
+  background-color: var(--sage);
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- 4. NAVIGATION BAR ---------- */
+.navbar {
+  display: flex;                 /* Flexbox: puts items in a row */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;               /* lets items drop to a new line on small screens */
+  gap: 12px;
+  padding: 18px 5%;
+  background-color: var(--cream);
+  border-bottom: 2px dashed var(--blush-deep);
+}
+
+.logo {
+  font-family: "Fraunces", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--blush-deep);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-weight: 600;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.nav-links a:hover {
+  border-bottom-color: var(--blush-deep);
+}
+
+.cart-link {
+  background-color: var(--butter);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-weight: 700;
+}
+
+/* ---------- 5. HERO BANNER ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 70px 5%;
+  background-color: var(--blush);
+}
+
+.hero-text {
+  flex: 1;                       /* text takes half the space */
+}
+
+.hero-text h1 {
+  font-size: 3.4rem;
+  margin: 10px 0 18px;
+}
+
+.hero-text h1 em {
+  font-style: italic;
+  color: var(--sage-deep);
+}
+
+.hero-subtext {
+  max-width: 480px;
+  margin-bottom: 28px;
+  font-size: 1.1rem;
+}
+
+.hero-image {
+  flex: 1;
+  position: relative;
+  max-width: 480px;
+}
+
+.hero-image img {
+  border: 8px solid #fff;        /* polaroid-style frame */
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(90, 70, 80, 0.2);
+  transform: rotate(3deg);
+}
+
+/* Washi-tape decoration */
+.tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 30px;
+  background-color: rgba(251, 224, 138, 0.85);
+  transform: translateX(-50%) rotate(-4deg);
+  z-index: 2;
+}
+
+.tape-yellow {
+  background-color: rgba(185, 205, 180, 0.85);
+}
+
+/* Round sticker badge */
+.sticker {
+  position: absolute;
+  bottom: -20px;
+  left: -10px;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: var(--butter);
+  border: 2px dashed var(--ink);
+  border-radius: 50%;
+  font-family: "Caveat", cursive;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  transform: rotate(-12deg);
+}
+
+/* ---------- 6. GENERAL SECTION STYLES ---------- */
+.section {
+  padding: 80px 5%;
+}
+
+.section-sage {
+  background-color: var(--sage-light);
+}
+
+.section-title {
+  font-size: 2.3rem;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-title.left {
+  text-align: left;
+}
+
+.section-subtitle {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* ---------- 7. CATEGORIES ---------- */
+.category-list {
+  display: flex;
+  flex-wrap: wrap;               /* cards wrap onto new rows when needed */
+  justify-content: center;
+  gap: 28px;
+}
+
+.category-card {
+  flex: 1 1 220px;               /* grow, shrink, start at 220px wide */
+  max-width: 260px;
+  background-color: #fff;
+  padding: 14px 14px 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(90, 70, 80, 0.12);
+  transition: transform 0.25s;
+}
+
+/* Each card sits at a slightly different angle, like pasted photos */
+.category-card:nth-child(odd)  { transform: rotate(-2deg); }
+.category-card:nth-child(even) { transform: rotate(2deg); }
+
+.category-card:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.category-card img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.category-card h3 {
+  font-size: 1.1rem;
+}
+
+/* ---------- 8. PRODUCTS ---------- */
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+
+.product-card {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 270px;
+  background-color: var(--cream);
+  padding: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 5px 5px 0 var(--blush-deep);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.product-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--sage-deep);
+  margin-bottom: 14px;
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  background-color: var(--butter-deep);
+  border: 2px solid var(--ink);
+  border-radius: 50px;
+  padding: 3px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transform: rotate(6deg);
+  z-index: 2;
+}
+
+/* ---------- 9. PROMO SECTION ---------- */
+.promo {
+  display: flex;
+  justify-content: center;
+  padding: 70px 5%;
+  background-color: var(--butter);
+}
+
+.promo-box {
+  max-width: 620px;
+  text-align: center;
+  padding: 40px 30px;
+  background-color: var(--cream);
+  border: 3px dashed var(--ink);   /* stitched / cut-out look */
+  border-radius: 20px;
+}
+
+.promo-box h2 {
+  font-size: 2.1rem;
+  margin: 6px 0 12px;
+}
+
+.promo-box p {
+  margin-bottom: 18px;
+}
+
+.code {
+  background-color: var(--blush);
+  padding: 3px 12px;
+  border-radius: 6px;
+  letter-spacing: 2px;
+}
+
+/* ---------- 10. ABOUT ---------- */
+.about {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.about-image {
+  flex: 1;
+  position: relative;
+  max-width: 460px;
+}
+
+.about-image img {
+  border: 8px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(90, 70, 80, 0.2);
+  transform: rotate(-3deg);
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text p {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+/* ---------- 11. FOOTER ---------- */
+.footer {
+  background-color: var(--ink);
+  color: var(--cream);
+  padding: 60px 5% 24px;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 36px;
+  margin-bottom: 36px;
+}
+
+.footer-col {
+  flex: 1 1 180px;
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.footer-logo span {
+  color: var(--blush-deep);
+}
+
+.footer-col h4 {
+  font-family: "Fraunces", serif;
+  color: var(--butter);
+  margin-bottom: 12px;
+}
+
+.footer-col li {
+  margin-bottom: 6px;
+}
+
+.footer-col a:hover {
+  color: var(--blush-deep);
+}
+
+.copyright {
+  text-align: center;
+  font-size: 0.85rem;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(255, 248, 236, 0.3);
+}
+
+/* ---------- 12. RESPONSIVE: TABLETS ---------- */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;        /* stack text above image */
+    text-align: center;
+    padding: 50px 5% 60px;
+  }
+
+  .hero-subtext {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-text h1 {
+    font-size: 2.7rem;
+  }
+
+  .about {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .about-text {
+    text-align: center;
+  }
+
+  .section-title.left {
+    text-align: center;
+  }
+}
+
+/* ---------- 13. RESPONSIVE: PHONES ---------- */
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: center;       /* logo, links and cart centred and stacked */
+    text-align: center;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.2rem;
+  }
+
+  .section {
+    padding: 56px 5%;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+  }
+
+  .category-card,
+  .product-card {
+    flex: 1 1 100%;                /* one card per row */
+    max-width: 320px;
+  }
+
+  .footer-columns {
+    text-align: center;
+  }
+}
+/* Keep all photos neatly cropped to the same shape */
+.category-card img,
+.product-card img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.hero-image img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
